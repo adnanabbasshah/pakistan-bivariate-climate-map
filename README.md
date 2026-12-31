@@ -4,36 +4,29 @@ Temperature and rain in one map. Orange places are hot and dry, blue places are 
 
 ![Bivariate map of temperature and precipitation in Pakistan](images/bivariate_map.png)
 
-**[Read the step by step guide](https://adnanabbasshah.github.io/blog/2025/bivariate-climate-map/)**
+**[Read the full guide](https://adnanabbasshah.github.io/blog/2025/bivariate-climate-map/)**
 
-## How it works
+## How to make one
 
-1. [`era5_export.js`](era5_export.js) runs in the Google Earth Engine code editor. It averages daily ERA5 temperature and rain and saves two GeoTIFF files to Google Drive.
-2. [`bivariate_map.R`](bivariate_map.R) cuts both files to Pakistan, puts each cell into one of 16 classes (4 for temperature, 4 for rain) and draws the map with its legend.
+1. **Get two maps.** Take the average temperature and the average rain of many years from ERA5.
+2. **Put them on the same grid.** Every cell needs one temperature and one rain value.
+3. **Cut both to the country.**
+4. **Split each into four classes.** Use quantiles, so every class holds the same number of cells.
+5. **Cross them.** Four classes of temperature and four of rain give 16 pairs, and each pair gets its own colour.
+6. **Draw the legend as a small square.** One side is temperature, the other is rain. This square is what makes the map readable.
 
-## Run it
-
-Put the two GeoTIFF files and a boundary shapefile named `Pakistan_with_Kashmir.shp` in this folder, then in R:
-
-```r
-install.packages(c("tidyverse", "sf", "terra", "biscale", "cowplot", "extrafont"))
-source("bivariate_map.R")
-```
+**Tools:** Google Earth Engine for the averages, R with biscale for the map
 
 ## Data
 
-ERA5 reanalysis from ECMWF, through [Google Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_DAILY).
+ERA5 reanalysis from ECMWF, 1980 to 2024.
 
-## Good to know
+## Keep in mind
 
-- The map above covers 1980 to 2024. The scripts here ask for 1990 to 2023.
-- The daily ERA5 collection used in the export script stops in July 2020. For later years, change it to [ERA5-Land daily](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR), where the band names are different.
-- Classes are quantiles, so the colours compare places inside Pakistan with each other. They are not fixed temperature or rain limits.
-
-## License
-
-[MIT](LICENSE)
+The colours compare places inside Pakistan with each other. They are not fixed limits of temperature or rain.
 
 ---
+
+The code and the data files are not public. For questions, [write to me through my portfolio](https://adnanabbasshah.netlify.app).
 
 By Adnan Abbas Shah · [Portfolio](https://adnanabbasshah.netlify.app) · [Research site](https://adnanabbasshah.github.io) · [More maps and films](https://github.com/adnanabbasshah/visualizations)
